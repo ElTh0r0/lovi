@@ -23,6 +23,7 @@
 #include "Highlight.h"
 #include "Vector.h"
 
+#include <QHash>
 #include <QObject>
 #include <QRegularExpression>
 

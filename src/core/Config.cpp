@@ -18,6 +18,8 @@
  */
 #include "Config.h"
 
+#include <QHash>
+
 #include "JsonSettings.h"
 
 static constexpr char RECENT_LOG_FILES_KEY[] = "recentLogFiles";

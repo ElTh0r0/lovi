@@ -94,16 +94,42 @@ ecm_add_app_icon(
 )
 add_executable(${APP_NAME} WIN32 MACOSX_BUNDLE ${APP_SRCS})
 
-target_compile_definitions(${APP_NAME}
-    PRIVATE
-        $<$<CONFIG:DEBUG>:QT_DISABLE_DEPRECATED_BEFORE=0x061100>
-        $<$<CONFIG:DEBUG>:QT_NO_NARROWING_CONVERSIONS_IN_CONNECT>
-)
-target_compile_definitions(${APPLIB_NAME}
-    PRIVATE
-        $<$<CONFIG:DEBUG>:QT_DISABLE_DEPRECATED_BEFORE=0x061100>
-        $<$<CONFIG:DEBUG>:QT_NO_NARROWING_CONVERSIONS_IN_CONNECT>
-)
+
+# Macro added with Qt 6.5
+if(${Qt6Core_VERSION} VERSION_GREATER_EQUAL "6.5.0")
+    target_compile_definitions(${APP_NAME}
+        PRIVATE
+            $<$<CONFIG:DEBUG>:QT_DISABLE_DEPRECATED_UP_TO=0x060c00>
+            $<$<CONFIG:DEBUG>:QT_NO_NARROWING_CONVERSIONS_IN_CONNECT>
+    )
+    target_compile_definitions(${APPLIB_NAME}
+        PRIVATE
+            $<$<CONFIG:DEBUG>:QT_DISABLE_DEPRECATED_UP_TO=0x060c00>
+            $<$<CONFIG:DEBUG>:QT_NO_NARROWING_CONVERSIONS_IN_CONNECT>
+    )
+else() # Macro deprecated with Qt 6.5
+    target_compile_definitions(${APP_NAME}
+        PRIVATE
+            $<$<CONFIG:DEBUG>:QT_DISABLE_DEPRECATED_BEFORE=0x060c00>
+            $<$<CONFIG:DEBUG>:QT_NO_NARROWING_CONVERSIONS_IN_CONNECT>
+    )
+    target_compile_definitions(${APPLIB_NAME}
+        PRIVATE
+            $<$<CONFIG:DEBUG>:QT_DISABLE_DEPRECATED_BEFORE=0x060c00>
+            $<$<CONFIG:DEBUG>:QT_NO_NARROWING_CONVERSIONS_IN_CONNECT>
+    )
+endif()
+# Macro added with Qt 6.8
+if(${Qt6Core_VERSION} VERSION_GREATER_EQUAL "6.8.0")
+    target_compile_definitions(${APP_NAME}
+        PRIVATE
+            $<$<CONFIG:DEBUG>:QT_ENABLE_STRICT_MODE_UP_TO=0x060c00>
+    )
+    target_compile_definitions(${APPLIB_NAME}
+        PRIVATE
+            $<$<CONFIG:DEBUG>:QT_ENABLE_STRICT_MODE_UP_TO=0x060c00>
+    )
+endif()
 
 if (APPLE)
     configure_file(
