@@ -66,7 +66,7 @@ QVariant FilterModel::data(const QModelIndex& index, int role) const {
 void FilterModel::onFilterChanged(int row) {
     Q_ASSERT(row >= 0 && row < mLogFormat->filters().size());
     auto idx = index(row, 0);
-    dataChanged(idx, idx);
+    emit dataChanged(idx, idx);
 }
 
 void FilterModel::onFilterAdded() {

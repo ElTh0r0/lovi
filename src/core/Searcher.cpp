@@ -18,9 +18,9 @@
  */
 #include "Searcher.h"
 
-#include "LogModel.h"
-
 #include <QDebug>
+
+#include "LogModel.h"
 
 using std::optional;
 
@@ -50,13 +50,13 @@ void Searcher::start(const Searchable* searchable,
     int end = isDown ? searchable->lineCount() : -1;
     optional<int> row = search(searchable, condition, startRow, end, delta);
     if (row.has_value()) {
-        finished({SearchMatchType::Direct, row});
+        emit finished({SearchMatchType::Direct, row});
         return;
     }
     row = search(searchable, condition, begin, startRow, delta);
     if (row.has_value()) {
-        finished({isDown ? SearchMatchType::HitBottom : SearchMatchType::HitTop, row});
+        emit finished({isDown ? SearchMatchType::HitBottom : SearchMatchType::HitTop, row});
         return;
     }
-    finished({});
+    emit finished({});
 }

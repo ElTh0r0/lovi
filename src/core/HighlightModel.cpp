@@ -76,7 +76,7 @@ QVariant HighlightModel::data(const QModelIndex& index, int role) const {
 void HighlightModel::onHighlightChanged(int row) {
     Q_ASSERT(row >= 0 && row < mLogFormat->highlights().size());
     auto idx = index(row, 0);
-    dataChanged(idx, idx);
+    emit dataChanged(idx, idx);
 }
 
 void HighlightModel::onHighlightAdded() {

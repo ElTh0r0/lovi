@@ -74,7 +74,7 @@ void FileLineProvider::readFile() {
 
     int newLineCount = lineCount();
     if (newLineCount > oldLineCount) {
-        lineCountChanged(newLineCount, oldLineCount);
+        emit lineCountChanged(newLineCount, oldLineCount);
     }
 }
 
@@ -93,7 +93,7 @@ void FileLineProvider::onFileCreated() {
     if (!mFile->open(QIODevice::ReadOnly)) {
         qWarning() << "Failed to open" << mFilePath << ":" << mFile->errorString();
         reset();
-        lineCountChanged(lineCount(), oldLineCount);
+        emit lineCountChanged(lineCount(), oldLineCount);
         return;
     }
     readFile();
@@ -103,5 +103,5 @@ void FileLineProvider::onFileDeleted() {
     int oldLineCount = lineCount();
     mFile->close();
     reset();
-    lineCountChanged(lineCount(), oldLineCount);
+    emit lineCountChanged(lineCount(), oldLineCount);
 }

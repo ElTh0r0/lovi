@@ -19,7 +19,6 @@
 #include "ColorUtils.h"
 
 #include <KColorUtils>
-
 #include <QDebug>
 #include <QFile>
 #include <QRegularExpression>
@@ -44,10 +43,11 @@ optional<Palette> loadGimpPalette(const QString& path) {
     }
     QTextStream stream(&file);
     Palette palette;
+    static const QRegularExpression whitespaceRegex(QStringLiteral("\\s+"));
 
     while (!stream.atEnd()) {
         QString line = stream.readLine().trimmed();
-        QStringList tokens = line.split(QRegularExpression("\\s+"));
+        QStringList tokens = line.split(whitespaceRegex);
         if (tokens.length() < 2) {
             continue;
         }

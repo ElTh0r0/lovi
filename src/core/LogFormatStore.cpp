@@ -18,12 +18,12 @@
  */
 #include "LogFormatStore.h"
 
-#include "LogFormat.h"
-#include "LogFormatIO.h"
-
 #include <QDebug>
 #include <QDir>
 #include <QFileInfo>
+
+#include "LogFormat.h"
+#include "LogFormatIO.h"
 
 using std::optional;
 using std::unique_ptr;
@@ -88,7 +88,7 @@ optional<QString> LogFormatStore::addLogFormat(const QString& name) {
     mLogFormatNames.push_back(name);
     mLogFormats.push_back({});
 
-    logFormatAdded();
+    emit logFormatAdded();
     return {};
 }
 

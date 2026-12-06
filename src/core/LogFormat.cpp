@@ -32,8 +32,8 @@ void LogFormat::emitHighlightChanged(Highlight* highlight) {
     Q_ASSERT(it != mHighlights.end());
 
     int row = int(it - mHighlights.begin());
-    highlightChanged(row);
-    changed();
+    emit highlightChanged(row);
+    emit changed();
 }
 
 void LogFormat::emitFilterChanged(Filter* filter) {
@@ -43,8 +43,8 @@ void LogFormat::emitFilterChanged(Filter* filter) {
     Q_ASSERT(it != mFilters.end());
 
     int row = int(it - mFilters.begin());
-    filterChanged(row);
-    changed();
+    emit filterChanged(row);
+    emit changed();
 }
 
 void LogFormat::setName(const QString& name) {
@@ -73,7 +73,7 @@ void LogFormat::setParserPattern(const QString& pattern) {
         filter->updateCondition();
     }
 
-    changed();
+    emit changed();
 }
 
 QString LogFormat::parserPattern() const {
@@ -94,8 +94,8 @@ const stdq::Vector<unique_ptr<Highlight>>& LogFormat::highlights() const {
 
 Highlight* LogFormat::addHighlight() {
     mHighlights.push_back(std::make_unique<Highlight>(this));
-    highlightAdded();
-    changed();
+    emit highlightAdded();
+    emit changed();
     return mHighlights.back().get();
 }
 
@@ -106,8 +106,8 @@ Highlight* LogFormat::editableHighlightAt(int row) {
 void LogFormat::removeHighlightAt(int row) {
     Q_ASSERT(row >= 0 && row < mHighlights.size());
     mHighlights.erase(mHighlights.begin() + row);
-    highlightRemoved(row);
-    changed();
+    emit highlightRemoved(row);
+    emit changed();
 }
 
 const stdq::Vector<std::unique_ptr<Filter>>& LogFormat::filters() const {
@@ -116,8 +116,8 @@ const stdq::Vector<std::unique_ptr<Filter>>& LogFormat::filters() const {
 
 Filter* LogFormat::addFilter() {
     mFilters.push_back(std::make_unique<Filter>(this));
-    filterAdded();
-    changed();
+    emit filterAdded();
+    emit changed();
     return mFilters.back().get();
 }
 
@@ -128,8 +128,8 @@ Filter* LogFormat::editableFilterAt(int row) {
 void LogFormat::removeFilterAt(int row) {
     Q_ASSERT(row >= 0 && row < mFilters.size());
     mFilters.erase(mFilters.begin() + row);
-    filterRemoved(row);
-    changed();
+    emit filterRemoved(row);
+    emit changed();
 }
 
 void LogFormat::setFilterMode(FilterMode filterMode) {
@@ -137,7 +137,7 @@ void LogFormat::setFilterMode(FilterMode filterMode) {
         return;
     }
     mFilterMode = filterMode;
-    changed();
+    emit changed();
 }
 
 FilterMode LogFormat::filterMode() const {

@@ -179,7 +179,7 @@ void ColorWidget::setupButtonGroup() {
 void ColorWidget::setColor(const OptionalColor& color) {
     mColor = color;
     setIcon(createIcon(mColor, iconSize()));
-    colorChanged(mColor);
+    emit colorChanged(mColor);
 }
 
 void ColorWidget::onAboutToShowMenu() {

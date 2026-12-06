@@ -38,7 +38,7 @@ void StdinLineProviderThread::run() {
             continue;
         }
         QString line = QString::fromUtf8(array);
-        lineReceived(line);
+        emit lineReceived(line);
     }
 }
 
@@ -68,5 +68,5 @@ int StdinLineProvider::lineCount() const {
 void StdinLineProvider::onLineReceived(const QString& line) {
     int oldLineCount = lineCount();
     mLines.append(line);
-    lineCountChanged(lineCount(), oldLineCount);
+    emit lineCountChanged(lineCount(), oldLineCount);
 }

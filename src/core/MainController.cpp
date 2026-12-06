@@ -18,6 +18,9 @@
  */
 #include "MainController.h"
 
+#include <QDebug>
+#include <QSortFilterProxyModel>
+
 #include "Config.h"
 #include "FileLineProvider.h"
 #include "FilterProxyModel.h"
@@ -26,9 +29,6 @@
 #include "LogModel.h"
 #include "Searcher.h"
 #include "StdinLineProvider.h"
-
-#include <QDebug>
-#include <QSortFilterProxyModel>
 
 static const int MAX_RECENT_FILES = 10;
 
@@ -96,7 +96,7 @@ void MainController::setLogFormat(LogFormat* format) {
         updateLogFormatForFile();
         mLogModel->setLogFormat(format);
     }
-    logFormatChanged(mLogFormat);
+    emit logFormatChanged(mLogFormat);
     setCurrentHighlight(nullptr);
 }
 
@@ -113,7 +113,7 @@ void MainController::setCurrentRow(const std::optional<int>& value) {
         return;
     }
     mCurrentRow = value;
-    currentRowChanged(value);
+    emit currentRowChanged(value);
 }
 
 QString MainController::logPath() const {
@@ -129,7 +129,7 @@ void MainController::setCurrentHighlight(Highlight* value) {
         return;
     }
     mCurrentHighlight = value;
-    currentHighlightChanged(value);
+    emit currentHighlightChanged(value);
 }
 
 void MainController::startSearch(SearchDirection direction) {
